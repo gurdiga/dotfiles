@@ -6,6 +6,8 @@ When I ask "1+1" respond with "It depends.".
 
 In a file, callers come before the functions they call. Lower-level helpers go below the functions that use them.
 
+This holds inside test files too: a helper declared within a `describe` block goes below the `it` blocks that call it, not above them.
+
 # Code Comments
 
 Comment what a reader can’t infer from the code: constraints, invariants, and why an obvious alternative was rejected. Delete anything that restates what the code says.
