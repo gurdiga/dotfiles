@@ -30,6 +30,8 @@ Do not include the "🤖 Generated with [Claude Code](https://claude.com/claude-
 
 Include `Co-Authored-By: Claude <model> <noreply@anthropic.com>` as a trailer, naming the model that actually wrote the commit. GitHub squash merges silently drop these, so a trailerless commit on a default branch is not proof of unassisted authorship.
 
+When squash-merging a PR, keep the ` (#N)` suffix GitHub puts on the subject — `Close the SSRF in checkFeedUrl (#11)` — because GitHub autolinks it, and that is the shortest way back from `git log` to the PR. Overriding the subject with `gh pr merge --squash --subject` drops it, so append it by hand; the trailer has to be passed explicitly there too.
+
 ## Shape
 
 - **Usually the subject line and nothing else.** Fewer than one commit in ten of mine has a body. Add one only when there is a *why* the diff cannot show. The trailer is not body prose.
