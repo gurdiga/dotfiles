@@ -392,6 +392,81 @@ fi
 #fzf
 export FZF_CTRL_T_COMMAND="fd --type f"
 
+# how long the last command took, in front of the prompt
+function add_command_timer {
+	# Only the escape sequences go inside \[ \]: Readline counts everything
+	# else, and the duration does take up space on the line.
+	local duration_slot='\[\033[0;90m\]${command_duration}\[\033[0;37m\]'
+
+	function main {
+		trap 'record_command_start' DEBUG
+
+		# First in PROMPT_COMMAND, so that the reading is taken before the
+		# other prompt commands add their own time to it.
+		if ! mentions_command_duration "$PROMPT_COMMAND"; then
+			PROMPT_COMMAND="report_command_duration${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+		fi
+
+		if ! mentions_command_duration "$PS1"; then
+			PS1="${PS1/'\w'/'\w'$duration_slot}"
+		fi
+	}
+
+	function mentions_command_duration {
+		grep -q command_duration <<<"$1"
+	}
+
+	main
+}
+
+function record_command_start {
+	# The DEBUG trap fires for the commands in PROMPT_COMMAND too, and those
+	# are not the ones I am timing.
+	if [[ "$PROMPT_COMMAND" == *"$BASH_COMMAND"* ]]; then
+		return 0
+	fi
+
+	# On a line with several commands the trap fires for each of them; the
+	# first reading is the moment I hit Enter.
+	[ -n "$command_started_at" ] || command_started_at=$EPOCHREALTIME
+}
+
+function report_command_duration {
+	command_duration=
+
+	# On the first prompt of a session there is only the tail of the shell
+	# startup to report, which I did not type.
+	if [ -z "$command_timer_ready" ]; then
+		command_timer_ready=1
+		unset command_started_at
+		return
+	fi
+
+	# An empty command line ran nothing.
+	if [ -z "$command_started_at" ]; then
+		return
+	fi
+
+	# The decimal separator of EPOCHREALTIME follows the locale, so drop it
+	# and read what is left as microseconds.
+	local elapsed=$(( ${EPOCHREALTIME//[!0-9]/} - ${command_started_at//[!0-9]/} ))
+	unset command_started_at
+
+	local seconds=$((elapsed / 1000000))
+
+	if [ $seconds -lt 60 ]; then
+		printf -v command_duration ' %d.%02ds' $seconds $((elapsed % 1000000 / 10000))
+	elif [ $seconds -lt 3600 ]; then
+		printf -v command_duration ' %dm%02ds' $((seconds / 60)) $((seconds % 60))
+	else
+		printf -v command_duration ' %dh%02dm%02ds' $((seconds / 3600)) $((seconds % 3600 / 60)) $((seconds % 60))
+	fi
+}
+
+if is_interactive_shell; then
+	add_command_timer
+fi
+
 # yes, or maybe not?
 # source /usr/local/etc/bash_completion
 
