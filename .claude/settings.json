@@ -1,0 +1,13 @@
+{
+  "env": {
+    "BASH_ENV": "~/.bash_profile"
+  },
+  "permissions": {
+    "allow": []
+  },
+  "model": "opus",
+  "effortLevel": "xhigh",
+  "advisorModel": "opus",
+  "agentPushNotifEnabled": true,
+  "remoteControlAtStartup": false
+}

@@ -22,6 +22,9 @@ ln -v -s "$DIR"/{.gitconfig,.gitignore,.vimrc,.bash_aliases,.bashrc.my,vimp,.mpl
 mkdir -p ~/.claude ~/.agents
 ln -v -sfn "$DIR"/.claude/skills ~/.claude/skills
 ln -v -sfn "$DIR"/.agents/skills ~/.agents/skills
+# No -f here: this file holds live settings, so fail loudly rather than
+# clobber the one on a machine that already has it.
+ln -v -s "$DIR"/.claude/settings.json ~/.claude/settings.json
 
 crontab < .crontab
 
