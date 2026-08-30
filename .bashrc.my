@@ -210,7 +210,7 @@ function add_prompt_command {
 	}
 
 	function already_set {
-		grep -q check_for_local_history <<<$PROMPT_COMMAND
+		grep -q do_my_checks <<<$PROMPT_COMMAND
 	}
 
 	main
