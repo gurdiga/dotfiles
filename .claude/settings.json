@@ -11,8 +11,6 @@
   "permissions": {
     "allow": []
   },
-  "model": "sonnet",
-  "effortLevel": "high",
   "advisorModel": "opus",
   "agentPushNotifEnabled": true,
   "remoteControlAtStartup": false
