@@ -1,5 +1,5 @@
 .ONESHELL:
-SHELL = $(brew --prefix)/bin/bash
+SHELL := $(shell brew --prefix)/bin/bash
 
 install:
 	./app-setup.sh
