@@ -48,8 +48,4 @@ See the `ssh-controlmaster` skill.
 
 # Screenshots
 
-When user says "check ss", find and read the most recent screenshot on the Desktop:
-
-```bash
-ls -lt ~/Desktop/*.{jp,pn}g
-```
+See the `check-screenshot` skill.
