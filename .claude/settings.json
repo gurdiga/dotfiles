@@ -2,6 +2,12 @@
   "env": {
     "BASH_ENV": "~/.bash_profile"
   },
+  "skillOverrides": {
+    "export-conversation": "off",
+    "gem-security-update": "off",
+    "grill-me": "off",
+    "reflect": "off"
+  },
   "permissions": {
     "allow": []
   },
