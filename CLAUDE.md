@@ -44,21 +44,7 @@ Use `~/` instead of `/Users/vlad/` in bash commands for portability
 
 # SSH Connections to Remote Hosts
 
-When running multiple commands against the same remote host, use a persistent SSH connection via ControlMaster to avoid repeated authentication overhead.
-
-### Setup
-
-```bash
-ssh -M -S ~/.ssh/control-<host> -o ControlPersist=10m -fN <host>
-```
-
-### Usage
-
-```bash
-ssh -S ~/.ssh/control-<host> <host> <command>
-```
-
-The connection persists for 10 minutes after last use.
+See the `ssh-controlmaster` skill.
 
 # Screenshots
 
