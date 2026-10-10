@@ -27,3 +27,5 @@ _site/
 vendor/
 
 **/.claude/settings.local.json
+# Claude Code’s cache of Anthropic’s skills
+.claude/skills/synced/
