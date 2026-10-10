@@ -19,7 +19,7 @@ Three mutually exclusive modes:
 | `--uncommitted` | Staged, unstaged, and untracked changes |
 | `--commit <SHA>` | One commit's changes |
 
-Match the flag to what the user actually wants reviewed. "Review my branch" is `--base`; "review what I have staged" is `--uncommitted`.
+Match the flag to what the user actually wants reviewed. "Review my branch" is `--base`; "review my uncommitted changes" is `--uncommitted`. There is no staged-only mode: `--uncommitted` also uploads unstaged and untracked files, so when the user asks for only what's staged, say that and ask before running it.
 
 ## Every scope flag conflicts with `[PROMPT]`
 
