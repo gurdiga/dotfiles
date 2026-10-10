@@ -21,6 +21,7 @@ ln -v -s "$DIR"/{.gitconfig,.gitignore,.vimrc,.bash_aliases,.bashrc.my,vimp,.mpl
 # symlink and creates skills/skills inside the repo itself.
 mkdir -p ~/.claude ~/.agents
 ln -v -sfn "$DIR"/.claude/skills ~/.claude/skills
+ln -v -sfn "$DIR"/.claude/rules ~/.claude/rules
 ln -v -sfn "$DIR"/.agents/skills ~/.agents/skills
 mkdir -p ~/.codex
 # Preserve existing instructions unless this is already the intended link.
