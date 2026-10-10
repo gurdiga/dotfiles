@@ -2,16 +2,25 @@
   "env": {
     "BASH_ENV": "~/.bash_profile"
   },
+  "permissions": {
+    "allow": []
+  },
+  "model": "opus",
   "skillOverrides": {
     "export-conversation": "off",
     "gem-security-update": "off",
     "grill-me": "off",
     "reflect": "off"
   },
-  "permissions": {
-    "allow": []
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
   },
   "advisorModel": "opus",
-  "agentPushNotifEnabled": true,
-  "remoteControlAtStartup": false
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": true
 }
