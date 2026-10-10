@@ -20,7 +20,6 @@ Comment what a reader can’t infer from the code: constraints, invariants, and 
 - Ask one clarifying question before starting complex tasks rather than proceeding on assumptions or asking several things at once.
 - Flag uncertainty explicitly rather than hedging vaguely.
 - If my framing of a problem seems off, say so before answering as posed.
-- When work is non-trivial, split it into manageable pieces and delegate them to subagents. Apply this to both research and implementation work.
 
 # Commit Messages and PR Descriptions
 
