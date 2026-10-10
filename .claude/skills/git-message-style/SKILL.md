@@ -11,6 +11,8 @@ Do not include the "🤖 Generated with [Claude Code](https://claude.com/claude-
 
 Include `Co-Authored-By: Claude <model> <noreply@anthropic.com>` as a trailer, naming the model that actually wrote the commit. GitHub squash merges silently drop these, so a trailerless commit on a default branch is not proof of unassisted authorship.
 
+When a tool or a person found the problem a commit fixes but wrote none of the fix, credit them with a `Reported-by:` trailer, above `Co-Authored-By`. For a finding from a Codex review that is `Reported-by: Codex <noreply@openai.com>`: the standard `Name <email>` form, with the identity the codex CLI itself uses for commit attribution. Not `Co-Authored-By`, which claims authorship, and not `Reviewed-by`, which says the reviewer approved this very patch. The trailer replaces a prose line such as “Found by a Codex review”.
+
 When squash-merging a PR, keep the ` (#N)` suffix GitHub puts on the subject — `Close the SSRF in checkFeedUrl (#11)` — because GitHub autolinks it, and that is the shortest way back from `git log` to the PR. Overriding the subject with `gh pr merge --squash --subject` drops it, so append it by hand; the trailer has to be passed explicitly there too.
 
 ## Shape
