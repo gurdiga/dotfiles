@@ -5,7 +5,7 @@ description: Run a code review using the local OpenAI `codex` CLI. Use ONLY when
 
 # Codex Review
 
-`codex` is OpenAI's review CLI, run locally against a diff in the current repo. **It uploads that diff to OpenAI**, so it runs only when the user has asked for it by name. Never reach for it as a general-purpose reviewer, and never run it on a repo the user hasn't pointed you at.
+`codex` is OpenAI's review CLI, run locally against a diff in the current repo. **It uploads that diff to OpenAI**, so it runs only when the user has asked for it by name. Offering it is fine where the model-routing rules call for a second opinion, but an offer isn't a request: say that it uploads the diff, and wait for the user to name Codex. Never reach for it as a general-purpose reviewer, and never run it on a repo the user hasn't pointed you at.
 
 If `codex` isn't on PATH, say so and stop — don't offer to install it.
 
