@@ -22,5 +22,42 @@
   },
   "advisorModel": "opus",
   "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/src/dotfiles/.claude/hooks/notify-when-done",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/src/dotfiles/.claude/hooks/notify-when-done",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/src/dotfiles/.claude/hooks/notify-when-done",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Claude Code hook: desktop notification when a long turn ends.
+# Must print nothing: UserPromptSubmit output is added to Claude’s context.
+
+min_seconds=60
+
+input=$(cat)
+event=$(jq -r .hook_event_name <<<"$input")
+session=$(jq -r .session_id <<<"$input")
+# Not the hook input’s cwd: that follows `cd`, and VS Code would open a subfolder in a new window.
+folder=${CLAUDE_PROJECT_DIR:-$(jq -r .cwd <<<"$input")}
+stamp="${TMPDIR:-/tmp}/claude-turn-$session"
+
+if [ "$event" = UserPromptSubmit ]; then
+  date +%s >"$stamp"
+  exit
+fi
+
+[ -f "$stamp" ] || exit 0
+# The stamp stays: background work can resume the turn and end it again.
+elapsed=$(($(date +%s) - $(cat "$stamp")))
+[ "$elapsed" -ge "$min_seconds" ] || exit 0
+
+outcome=Done
+[ "$event" = StopFailure ] && outcome=Failed
+
+if [ "$CLAUDE_CODE_ENTRYPOINT" = claude-vscode ]; then
+  # `code` focuses the window that already has the folder open.
+  # Full path because clicks run without the shell’s PATH.
+  on_click=(-execute "/usr/local/bin/code $(printf %q "$folder")")
+else
+  on_click=(-activate "${__CFBundleIdentifier:-com.apple.Terminal}")
+fi
+
+title="Claude Code: $(basename "$folder")"
+message="$outcome after $((elapsed / 60))m $((elapsed % 60))s"
+
+terminal-notifier -title "$title" -message "$message" \
+  -group "claude-$session" "${on_click[@]}" >/dev/null 2>&1 && exit
+
+# Not installed, or not allowed to notify. Clicking this one opens Script Editor.
+osascript - "$message" "$title" <<'APPLESCRIPT'
+on run {body, heading}
+  display notification body with title heading
+end run
+APPLESCRIPT
