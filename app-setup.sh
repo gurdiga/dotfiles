@@ -36,7 +36,7 @@ ln -v -s "$DIR"/.claude/settings.json ~/.claude/settings.json
 crontab < .crontab
 
 brew install git
-brew install make curl wget htop unrar watch vim imagemagick rsync gifsicle asciinema mpv ffmpeg pgrep mtr tree jq ctags moreutils sqlite-utils shellcheck
+brew install make curl wget htop unrar watch vim imagemagick rsync gifsicle asciinema mpv ffmpeg pgrep mtr tree jq ctags moreutils sqlite-utils shellcheck terminal-notifier
 brew install coreutils grep gnu-sed findutils
 brew install fd ag fzf && /usr/local/opt/fzf/install
 
