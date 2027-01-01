@@ -18,6 +18,8 @@ If no advisor is configured, tell me and suggest a `/model` switch instead of pu
 The offer doesn’t open the skill’s gate: say that it uploads the diff to OpenAI, and run it only once I ask for Codex by name.
 One pass, one revision: triage the findings, fix what holds up, don’t re-review.
 
+**Dual review** means two independent reviews of the same thing, yours and Codex’s, merged into one list that says who found what. Asking for one counts as naming Codex, so don’t ask again; do say that it uploads to OpenAI. Run Codex from a clean clone outside the repo, so that it can’t read ignored files such as `.env`, keys and logs. Finish your own findings before reading Codex’s.
+
 **Keep it here** when the task needs back-and-forth with me, depends on context that’s hard to write down, or takes only a few tool calls.
 
 When delegating, write a self-contained brief (goal, paths, constraints, what’s been tried, exact shape of the result), check what comes back before acting on it, and mention the hand-off in one line.
